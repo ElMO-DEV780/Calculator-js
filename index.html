@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>calculater</title>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+    }
+    
+    body {
+      background: #313132;
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+    
+    .container {
+      width: 80%;
+      background: #222;
+      padding: 5px;
+      border-radius: 20px;
+    }
+    
+    #input {
+      background: #313132;
+      padding: 30px;
+      border-radius: 10px;
+      margin: 20px;
+      height: 35px;
+      overflow-x: scroll;
+      font-size: 36px;
+      font-weight: 600;
+      outline: none;
+      
+    }
+    
+    .btns_container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-gap: 10px;
+      padding: 25px;
+    }
+    
+    button {
+      padding: 20px;
+      border-radius: 10px;
+      border: none;
+      font-size: 25px;
+      font-weight: bolder;
+      background: #313132;
+      color: #EEEEEE;
+      transition: 0.1s ease-in all;
+      cursor: pointer;
+    }
+    
+    button:hover {
+      scale: 0.9;
+    }
+    
+    .operator {
+      background: #1DB5A0;
+    }
+    
+    .other {
+      background: #575656;
+    }
+    
+    .mathError {
+      color: #FD4F4F;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="input_div">
+      <div id="input"></div>
+    </div>
+    <div class="btns_container">
+      <button class="other">AC</button>
+      <button class="other" onclick="del()">DEL</button>
+      <button class="other" onclick="add(this,false)">%</button>
+      <button class="operator" onclick="add(this,false)">/</button>
+      <button onclick="add(this,false)">7</button>
+      <button onclick="add(this,false)">8</button>
+      <button onclick="add(this,false)">9</button>
+      <button class="operator" onclick="add(this,false)">*</button>
+      <button onclick="add(this,false)">4</button>
+      <button onclick="add(this,false)">5</button>
+      <button onclick="add(this,false)">6</button>
+      <button class="operator" onclick="add(this,false)">-</button>
+      <button onclick="add(this,false)">1</button>
+      <button onclick="add(this,false)">2</button>
+      <button onclick="add(this,false)">3</button>
+      <button class="operator" onclick="add(this,false)">+</button>
+      <button style="grid-column: span 2;" onclick="add(this,false)">0</button>
+      <button onclick="add(this, false)">.</button>
+      <button class="operator" onclick="calculate()">=</button>
+    </div>
+  </div>
+  
+  <script>
+    const input = document.getElementById('input');
+    let nums = []; // array to save all user inputs
+    
+    function add(button, del) {
+      if (!del) {
+        for (i = 0; i < nums.length - 1; i++) {
+          if (isNaN(nums[i]) && isNaN(nums[i + 1])) {
+            input.classList.add('mathError')
+          } else {
+            input.classList.remove('mathError')
+          }
+        }
+        nums.push(button.innerHTML);
+        input.textContent += nums[nums.length - 1];
+        
+      } else {
+        let number = nums.join('');
+        input.textContent = number;
+      }
+    }
+    
+    function del() {
+      nums.pop()
+      add(undefined, true)
+    }
+    
+    function calculate() {
+      let str = '';
+      for (i = 0; i < nums.length; i++) {
+        str += nums[i];
+      }
+      try {
+        let result = eval(str);
+        input.textContent = result;
+        let resultToStr = result.toString().split('');
+        nums = resultToStr;
+        input.classList.remove('mathError')
+      } catch {
+        input.classList.add('mathError')
+      }
+    }
+  </script>
+</body>
+
+</html>
